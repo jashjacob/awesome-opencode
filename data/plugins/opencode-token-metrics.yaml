@@ -22,8 +22,10 @@ scope:
 installation: |
   ### V2 (2.x)
 
-  Add it to the `plugins` array in `~/.config/opencode/opencode.jsonc` or
-  `opencode.json`:
+  Add it to the `plugins` array in your OpenCode config. For a global
+  install, use `~/.config/opencode/opencode.jsonc` or `opencode.json`
+  (on Windows, `%USERPROFILE%\.config\opencode\`). For a project-only
+  install, use the project's `opencode.json` or `.opencode/opencode.json`.
 
   ```jsonc
   {
@@ -31,7 +33,12 @@ installation: |
   }
   ```
 
-  Options belong in `~/.config/opencode/cli.json`:
+  Options belong in `~/.config/opencode/cli.json` (Windows:
+  `%USERPROFILE%\.config\opencode\cli.json`), not in `opencode.json`.
+  Options in `cli.json` reach the TUI plugin; the same object in
+  `opencode.json` is delivered to server plugins and does not reach the
+  TUI. List the plugin in only one of the two files so it isn't loaded
+  twice. There is no project-local `cli.json`.
 
   ```jsonc
   {
@@ -46,6 +53,15 @@ installation: |
 
   ### V1 (1.x)
 
+  Global (`~/.config/opencode/tui.json`, or
+  `%USERPROFILE%\.config\opencode\tui.json` on Windows):
+
   ```bash
   opencode plugin opencode-token-metrics -g
+  ```
+
+  Project (`.opencode/tui.json`):
+
+  ```bash
+  opencode plugin opencode-token-metrics
   ```
